@@ -1,9 +1,127 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <base target="_top">
-  </head>
-  <body>
-    
-  </body>
-</html>
+<script>
+  const state = {
+    stats: {
+      files: 0,
+      folders: 0,
+      storage: "0 GB",
+      duplicates: 0,
+    },
+    user: "",
+  };
+
+  window.onload = function () {
+    loadDashboard();
+    bindEvents();
+  };
+
+  function bindEvents() {
+    document.getElementById("scan").addEventListener("click", startScan);
+  }
+
+  function loadDashboard() {
+    google.script.run
+      .withSuccessHandler(renderDashboard)
+      .withFailureHandler(showError)
+      .getDashboardData();
+  }
+
+  function renderDashboard(data) {
+    state.stats = data.stats;
+    state.user = data.user;
+
+    document.getElementById("user").textContent = state.user;
+
+    document.getElementById("files").textContent = state.stats.files;
+
+    document.getElementById("folders").textContent = state.stats.folders;
+
+    document.getElementById("storage").textContent = state.stats.storage;
+
+    document.getElementById("duplicates").textContent = state.stats.duplicates;
+  }
+
+  function startScan() {
+    const btn = document.getElementById("scan");
+
+    btn.disabled = true;
+    btn.textContent = "Starting...";
+
+    google.script.run
+
+      .withSuccessHandler(function () {
+        btn.disabled = false;
+        btn.textContent = "Start Scan";
+
+        toast("Scan module will be connected in Sprint 2.");
+      })
+
+      .withFailureHandler(function (err) {
+        btn.disabled = false;
+        btn.textContent = "Start Scan";
+
+        showError(err);
+      })
+
+      .dummyScan();
+  }
+
+  function toast(message) {
+    let toast = document.createElement("div");
+
+    toast.className = "toast";
+
+    toast.innerHTML = message;
+
+    document.body.appendChild(toast);
+
+    setTimeout(function () {
+      toast.classList.add("show");
+    }, 100);
+
+    setTimeout(function () {
+      toast.classList.remove("show");
+
+      setTimeout(function () {
+        toast.remove();
+      }, 300);
+    }, 3000);
+  }
+
+  function showError(error) {
+    toast("❌ " + error);
+  }
+</script>
+
+<style>
+  .toast {
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    background: #202124;
+
+    color: white;
+
+    padding: 14px 20px;
+
+    border-radius: 10px;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition: 0.3s;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+
+    z-index: 9999;
+  }
+
+  .toast.show {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+</style>
