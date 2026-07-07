@@ -193,12 +193,81 @@
           </div>
         </section>
 
-        <section class="panel">
-          <h2>Welcome</h2>
+        <section class="control-panel">
+          <div class="hero">
+            <div class="hero-left">
+              <h2>Drive Scan Center</h2>
 
-          <p>This dashboard will replace the spreadsheet interface.</p>
+              <p>
+                Scan your Google Drive, detect duplicates, preview changes, and
+                reorganize files safely.
+              </p>
 
-          <button id="scan">Start Scan</button>
+              <div class="hero-buttons">
+                <button id="scan" class="primary-btn">
+                  <span class="material-symbols-rounded"> travel_explore </span>
+
+                  Scan Drive
+                </button>
+
+                <button id="preview" class="secondary-btn">
+                  <span class="material-symbols-rounded"> visibility </span>
+
+                  Preview
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="status-card">
+                <h3>System Status</h3>
+
+                <div class="status-item">
+                  <span>Drive</span>
+
+                  <span class="badge success"> Connected </span>
+                </div>
+
+                <div class="status-item">
+                  <span>Last Scan</span>
+
+                  <span id="lastScan"> Never </span>
+                </div>
+
+                <div class="status-item">
+                  <span>Mode</span>
+
+                  <span> Safe Preview </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="action-card">
+              <span class="material-symbols-rounded"> analytics </span>
+
+              <h3>Reports</h3>
+
+              <p>Generate detailed reports.</p>
+            </button>
+
+            <button class="action-card">
+              <span class="material-symbols-rounded"> undo </span>
+
+              <h3>Rollback</h3>
+
+              <p>Undo previous execution.</p>
+            </button>
+
+            <button class="action-card">
+              <span class="material-symbols-rounded"> folder_copy </span>
+
+              <h3>Explorer</h3>
+
+              <p>Browse scanned folders.</p>
+            </button>
+          </div>
         </section>
       </main>
     </div>
